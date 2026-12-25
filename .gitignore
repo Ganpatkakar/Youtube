@@ -1,0 +1,32 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+dist/
+*.local
+
+# Java and Maven
+target/
+build/
+.gradle/
+*.class
+*.jar
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE and operating system files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+.vscode/

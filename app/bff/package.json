@@ -1,0 +1,30 @@
+{
+  "name": "bff",
+  "version": "1.0.0",
+  "description": "This project will work as a Backend for Frontend (BFF) service, providing a unified API for the client to interact with the video streaming and watching functionalities. It will handle requests from the client and communicate with the watch_service to fetch video data and stream URLs. This is a node js project which will expose Rest APIs for the client to watch the video.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "google-auth-library": "^11.4.1"
+  }
+}

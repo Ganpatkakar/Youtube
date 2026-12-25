@@ -1,0 +1,15 @@
+{
+  "name": "bff-react-monorepo",
+  "private": true,
+  "workspaces": ["bff", "client"],
+  "scripts": {
+    "build:client": "npm --prefix client run build",
+    "build:bff": "npm --prefix bff run build",
+    "build": "npm run build:client && npm run build:bff",
+    "dev": "concurrently -n BFF,CLIENT \"npm --prefix bff run dev\" \"npm --prefix client run dev\"",
+    "start": "npm run build && npm --prefix bff run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
