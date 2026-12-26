@@ -1,10 +1,12 @@
-import 'dotenv/config'; // optional if using Node --env-file=.env; see note below
+import 'dotenv/config';
 import express, { type Request, type Response, type NextFunction } from 'express';
+import cors from 'cors';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import session from 'express-session';
 import authRouter from './routes/auth.js';
 import apiRouter from './routes/api.js';
+import { createProxyMiddleware } from 'http-proxy-middleware';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -35,6 +37,18 @@ app.use(
   })
 );
 
+// Dynamic CORS origin
+app.use(cors({
+  origin: process.env.CLIENT_ORIGIN || '*',
+  credentials: true,
+}));
+
+// Centralized, environment-driven service registry
+const serviceRoutes = {
+  '/api/upload': process.env.UPLOAD_SERVICE_URL,
+  '/api/watch': process.env.WATCH_SERVICE_URL,
+};
+
 // Auth & BFF API routes
 app.use('/auth', authRouter);
 app.use('/api', apiRouter);
@@ -42,6 +56,19 @@ app.use('/api', apiRouter);
 // JSON 404 for unknown API/Auth paths (never fall through to index.html)
 app.use(['/api', '/auth'], (_req: Request, res: Response) => {
   res.status(404).json({ error: 'Not found' });
+});
+
+// Automatically register proxies for every configured service
+Object.entries(serviceRoutes).forEach(([route, targetUrl]) => {
+  if (!targetUrl) {
+    throw new Error(`Missing environment variable for route: ${route}`);
+  }
+
+  app.use(route, createProxyMiddleware({
+    target: targetUrl,
+    changeOrigin: true,
+    pathRewrite: { [`^${route}`]: '' },
+  }));
 });
 
 // Serve built React app
