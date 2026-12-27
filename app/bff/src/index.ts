@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express, { type Request, type Response, type NextFunction } from 'express';
 import cors from 'cors';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import session from 'express-session';
@@ -73,11 +74,17 @@ Object.entries(serviceRoutes).forEach(([route, targetUrl]) => {
 
 // Serve built React app
 const clientDist = path.resolve(__dirname, '../../client/dist');
+const clientIndex = path.join(clientDist, 'index.html');
 app.use(express.static(clientDist));
 
 // Express 5 SPA catch-all
 app.get('/{*splat}', (_req: Request, res: Response) => {
-  res.sendFile(path.join(clientDist, 'index.html'));
+  if (!existsSync(clientIndex)) {
+    res.status(404).send('Client build not found. Run the client build or open the Vite dev server.');
+    return;
+  }
+
+  res.sendFile(clientIndex);
 });
 
 // Centralized error handler

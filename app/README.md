@@ -124,7 +124,7 @@ Middleware and routes **must** be registered in this exact order:
 3. API routes (`/api`)
 4. Explicit JSON `404` guard for unmatched `/api` and `/auth` paths
 5. Static React assets (`express.static` pointing to `../../client/dist`)
-6. Express 5 SPA catch-all fallback (`/{*splat}`) serving `index.html` (guarded with `fs.existsSync` so dev mode doesn't throw `ENOENT` when `client/dist` isn't built)
+6. Express 5 SPA catch-all fallback (`/{*splat}`) serving `index.html` when it exists; otherwise it returns a clear 404 so dev mode doesn't throw `ENOENT` when `client/dist` isn't built
 7. Centralized error handler
 
 ---
