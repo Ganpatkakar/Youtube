@@ -13,7 +13,11 @@ import {
   MediaFullscreenButton,
 } from "media-chrome/react";
 
-export default function VideoPlayer() {
+export default function VideoPlayer({
+  src = "https://stream.mux.com/maVbJv2GSYNRgS02kPXOOGdJMWGU1mkA019ZUjYE7VU7k"
+}: {
+  src?: string
+}) {
   return (
     <MediaController
       style={{
@@ -23,7 +27,7 @@ export default function VideoPlayer() {
     >
       <ReactPlayer
         slot="media"
-        src="https://stream.mux.com/maVbJv2GSYNRgS02kPXOOGdJMWGU1mkA019ZUjYE7VU7k"
+        src={src}
         controls={false}
         style={{
           width: "100%",

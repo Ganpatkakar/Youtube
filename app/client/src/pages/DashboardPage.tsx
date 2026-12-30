@@ -7,7 +7,7 @@ export function DashboardPage() {
     <main>
       <HeaderComponent />
 
-      <VideoPlayer />
+      <VideoPlayer src="https://ytb-learning.s3.ap-south-1.amazonaws.com/videos/Poll+Widget+screen+recording.mov"/>
     </main>
   );
 }
